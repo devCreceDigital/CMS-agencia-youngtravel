@@ -1,6 +1,6 @@
-@extends('layouts.public')
+﻿@extends('layouts.public')
 
-@section('meta_title', $post->title . ' - ' . ($agency->name ?? 'TOUR UP'))
+@section('meta_title', $post->title . ' - ' . ($agency->name ?? 'Young Travel'))
 @section('meta_description', Illuminate\Support\Str::limit(strip_tags($post->content), 160))
 @section('og_title', $post->title)
 @section('og_type', 'article')
@@ -44,7 +44,7 @@
             <div class="container">
                 <div class="section-header">
                     <span class="section-header__tag">Sigue leyendo</span>
-                    <h2 class="section-header__title">Artículos Recientes</h2>
+                    <h2 class="section-header__title">ArtÃ­culos Recientes</h2>
                 </div>
                 <div class="grid grid--3">
                     @foreach($recent as $r)

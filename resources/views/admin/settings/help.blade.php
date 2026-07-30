@@ -2,7 +2,7 @@
 
 @section('breadcrumbs', 'Sistema / Configuración / Ayuda')
 
-@section('title', 'Ayuda - TOUR UP CMS')
+@section('title', 'Ayuda - Young Travel CMS')
 
 @section('content')
 <div class="mb-6 flex items-center gap-4">
@@ -17,11 +17,11 @@
     {{-- Welcome --}}
     <div class="bg-white rounded-xl shadow-sm border border-gray-200">
         <div class="px-6 py-5 border-b border-gray-200">
-            <h2 class="text-lg font-semibold text-gray-900">Bienvenido a TOUR UP CMS</h2>
+            <h2 class="text-lg font-semibold text-gray-900">Bienvenido a Young Travel CMS</h2>
             <p class="text-sm text-gray-500 mt-1">Tu panel de administración todo-en-uno para gestionar tu agencia de viajes.</p>
         </div>
         <div class="p-6 text-sm text-gray-700 leading-relaxed space-y-4">
-            <p>TOUR UP CMS es un sistema de gestión integral para agencias de turismo. Te permite administrar viajes, viajeros, reservas, contenido web y relaciones con clientes desde un solo panel.</p>
+            <p>Young Travel CMS es un sistema de gestión integral para agencias de turismo. Te permite administrar viajes, viajeros, reservas, contenido web y relaciones con clientes desde un solo panel.</p>
             <p>Aquí encontrarás una guía rápida de las secciones principales para que puedas empezar a usar el sistema de inmediato.</p>
         </div>
     </div>

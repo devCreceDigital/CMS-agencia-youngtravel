@@ -1,15 +1,15 @@
-@extends('layouts.public')
+﻿@extends('layouts.public')
 
-@section('meta_title', 'Preguntas Frecuentes - ' . ($agency->name ?? 'TOUR UP'))
-@section('meta_description', 'Resuelve tus dudas sobre nuestros viajes, reservas y políticas.')
-@section('og_title', 'Preguntas Frecuentes | ' . ($agency->name ?? 'TOUR UP'))
+@section('meta_title', 'Preguntas Frecuentes - ' . ($agency->name ?? 'Young Travel'))
+@section('meta_description', 'Resuelve tus dudas sobre nuestros viajes, reservas y polÃ­ticas.')
+@section('og_title', 'Preguntas Frecuentes | ' . ($agency->name ?? 'Young Travel'))
 
 @section('content')
     <section class="page-header">
         <div class="container">
             <p class="page-header__breadcrumb"><a href="{{ url('/') }}">Inicio</a> <span class="breadcrumb__sep">/</span> FAQ</p>
             <h1 class="page-header__title">Preguntas Frecuentes</h1>
-            <p class="page-header__subtitle">Resolvemos las dudas más habituales sobre nuestros viajes.</p>
+            <p class="page-header__subtitle">Resolvemos las dudas mÃ¡s habituales sobre nuestros viajes.</p>
         </div>
     </section>
 
@@ -36,9 +36,9 @@
         <div class="container">
             <div class="empty-state">
                 <div class="empty-state__icon"><span class="material-symbols-outlined">help</span></div>
-                <h2 class="empty-state__title">Sin preguntas todavía</h2>
-                <p class="empty-state__text">Aún no hemos publicado preguntas frecuentes. Si tienes alguna duda, no dudes en contactarnos directamente.</p>
-                <a href="{{ url('/contacto') }}" class="btn btn--primary btn--pill">Contáctanos</a>
+                <h2 class="empty-state__title">Sin preguntas todavÃ­a</h2>
+                <p class="empty-state__text">AÃºn no hemos publicado preguntas frecuentes. Si tienes alguna duda, no dudes en contactarnos directamente.</p>
+                <a href="{{ url('/contacto') }}" class="btn btn--primary btn--pill">ContÃ¡ctanos</a>
             </div>
         </div>
     </section>
@@ -47,10 +47,10 @@
     {{-- Contact CTA --}}
     <section class="section bg-surface-low">
         <div class="container text-center">
-            <h2 class="section-header__title">¿No encuentras tu respuesta?</h2>
-            <p class="section-header__subtitle">Estamos aquí para ayudarte con cualquier consulta.</p>
+            <h2 class="section-header__title">Â¿No encuentras tu respuesta?</h2>
+            <p class="section-header__subtitle">Estamos aquÃ­ para ayudarte con cualquier consulta.</p>
             <a href="{{ url('/contacto') }}" class="btn btn--primary btn--lg btn--pill mt-md">
-                <span class="material-symbols-outlined">mail</span> Contáctanos
+                <span class="material-symbols-outlined">mail</span> ContÃ¡ctanos
             </a>
         </div>
     </section>

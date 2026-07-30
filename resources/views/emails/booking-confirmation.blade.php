@@ -19,7 +19,7 @@
             <p style="color: #666; font-size: 14px;">Gracias por confiar en nosotros.</p>
         </div>
         <div style="background: #f9fafb; padding: 20px; text-align: center; color: #999; font-size: 12px;">
-            <p>© {{ date('Y') }} TOUR UP CMS. Todos los derechos reservados.</p>
+            <p>© {{ date('Y') }} Young Travel. Todos los derechos reservados.</p>
         </div>
     </div>
 </body>

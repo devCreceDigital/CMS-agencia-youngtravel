@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Panel') - {{ config('app.name', 'TOUR UP CMS') }}</title>
+    <title>@yield('title', 'Panel') - {{ config('app.name', 'Young Travel') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -66,7 +66,7 @@
                     <span class="material-symbols-outlined text-2xl">school</span>
                 </div>
                 <div class="min-w-0">
-                    <h1 class="text-lg font-bold text-white truncate">TOUR UP</h1>
+                    <h1 class="text-lg font-bold text-white truncate">Young Travel</h1>
                     <p class="text-[10px] text-surface-variant/70 tracking-widest uppercase">Agency Dashboard</p>
                 </div>
                 <button id="sidebarClose" class="ml-auto text-white/60 hover:text-white lg:hidden">

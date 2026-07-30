@@ -1,6 +1,6 @@
-@extends('layouts.public')
+﻿@extends('layouts.public')
 
-@section('meta_title', 'Reservar ' . $trip->name . ' - ' . ($agency->name ?? 'TOUR UP'))
+@section('meta_title', 'Reservar ' . $trip->name . ' - ' . ($agency->name ?? 'Young Travel'))
 
 @section('content')
 @php $themeSlug = request('preview_theme') ?: session('preview_theme') ?: ($agency->active_theme ?? 'ethos_earth'); @endphp
@@ -24,7 +24,7 @@
                         <p class="text-sm text-muted mt-sm">
                             <span class="material-symbols-outlined" style="font-size:1.4rem;vertical-align:middle;">location_on</span>
                             {{ $trip->destination }}
-                            @if($trip->category) · {{ $trip->category->name }} @endif
+                            @if($trip->category) Â· {{ $trip->category->name }} @endif
                         </p>
                     </div>
                 </div>

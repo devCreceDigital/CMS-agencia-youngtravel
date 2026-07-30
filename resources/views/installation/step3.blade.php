@@ -96,7 +96,7 @@
                             </label>
                             <input type="text" id="name" name="name" value="{{ old('name') }}" required
                                 class="w-full rounded-lg border-gray-300 px-4 py-2.5 focus:border-green-500 focus:ring focus:ring-green-200 @error('name') border-red-300 @enderror"
-                                placeholder="TOUR UP">
+                                placeholder="Young Travel">
                         </div>
 
                         <div>

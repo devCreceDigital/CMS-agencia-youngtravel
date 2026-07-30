@@ -11,7 +11,7 @@ class TripController extends Controller
 {
     public function index(): \Illuminate\View\View
     {
-        $query = Trip::where('status', 'active')->with('category');
+        $query = Trip::whereIn('status', ['active', 'on_sale'])->with('category');
 
         if ($slug = request('categoria')) {
             $category = TripCategory::where('slug', $slug)->where('is_active', true)->first();

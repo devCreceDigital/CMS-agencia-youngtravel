@@ -1,4 +1,4 @@
-@extends('layouts.public')
+﻿@extends('layouts.public')
 
 @section('meta_title', 'Reservar ' . $trip->name . ' - Datos de los viajeros')
 
@@ -10,7 +10,7 @@
 
         <div class="card card--featured mt-lg">
             <h1 class="card__title" style="font-size:2.4rem;">Datos de los viajeros</h1>
-            <p class="card__text mb-lg">Completa la información de cada viajero.</p>
+            <p class="card__text mb-lg">Completa la informaciÃ³n de cada viajero.</p>
 
             <form action="{{ route('public.booking.postStep3', $trip->slug) }}" method="POST">
                 @csrf
@@ -40,7 +40,7 @@
                             <input type="email" name="travelers[{{ $i }}][email]" class="form-input">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Teléfono</label>
+                            <label class="form-label">TelÃ©fono</label>
                             <input type="tel" name="travelers[{{ $i }}][phone]" class="form-input">
                         </div>
                         <div class="form-group">
@@ -62,7 +62,7 @@
 
                 <div class="flex items-center gap-md pt-md">
                     <a href="{{ route('public.booking.step2', $trip->slug) }}" class="btn btn--ghost btn--pill">
-                        <span class="material-symbols-outlined">arrow_back</span> Atrás
+                        <span class="material-symbols-outlined">arrow_back</span> AtrÃ¡s
                     </a>
                     <button type="submit" class="btn btn--accent btn--pill">
                         Continuar <span class="material-symbols-outlined">arrow_forward</span>

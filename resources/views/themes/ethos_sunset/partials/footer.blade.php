@@ -1,4 +1,4 @@
-@php
+﻿@php
     $social = [
         'facebook'  => \App\Models\Setting::get('facebook', ''),
         'instagram' => \App\Models\Setting::get('instagram', ''),
@@ -23,8 +23,8 @@
         ['url' => url('/preguntas-frecuentes'), 'label' => 'FAQ'],
         ['url' => url('/blog'),            'label' => 'Blog'],
         ['url' => url('/contacto'),        'label' => 'Contacto'],
-        ['url' => url('/privacidad'),      'label' => 'Política de Privacidad'],
-        ['url' => url('/terminos'),        'label' => 'Términos y Condiciones'],
+        ['url' => url('/privacidad'),      'label' => 'PolÃ­tica de Privacidad'],
+        ['url' => url('/terminos'),        'label' => 'TÃ©rminos y Condiciones'],
     ];
 @endphp
 <footer class="footer">
@@ -32,7 +32,7 @@
         <div class="footer__grid">
             <div>
                 <h3 class="footer__brand">{{ $agency->name ?? 'Mi Agencia' }}</h3>
-                <p class="footer__desc">{{ $agency->welcome_phrase ?? 'Diseñamos viajes responsables a medida. Creamos experiencias transformadoras con compromiso social y ambiental.' }}</p>
+                <p class="footer__desc">{{ $agency->welcome_phrase ?? 'DiseÃ±amos viajes responsables a medida. Creamos experiencias transformadoras con compromiso social y ambiental.' }}</p>
             </div>
             <div>
                 <h4 class="footer__heading">Enlaces</h4>

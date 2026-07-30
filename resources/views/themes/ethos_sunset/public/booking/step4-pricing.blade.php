@@ -1,4 +1,4 @@
-@extends('layouts.public')
+﻿@extends('layouts.public')
 
 @section('meta_title', 'Reservar ' . $trip->name . ' - Tarifa')
 
@@ -22,7 +22,7 @@
                         <div class="flex-1">
                             <h3 class="text-base font-semibold text-primary">{{ $group->name }}</h3>
                             @if($group->installments->count() > 0)
-                            <p class="text-sm text-muted">Total: {{ number_format($group->installments->sum('amount'), 2, ',', '.') }}€ en {{ $group->installments->count() }} plazos</p>
+                            <p class="text-sm text-muted">Total: {{ number_format($group->installments->sum('amount'), 2, ',', '.') }}â‚¬ en {{ $group->installments->count() }} plazos</p>
                             @endif
                         </div>
                     </label>
@@ -34,7 +34,7 @@
 
                 <div class="flex items-center gap-md">
                     <a href="{{ route('public.booking.step3', $trip->slug) }}" class="btn btn--ghost btn--pill">
-                        <span class="material-symbols-outlined">arrow_back</span> Atrás
+                        <span class="material-symbols-outlined">arrow_back</span> AtrÃ¡s
                     </a>
                     <button type="submit" class="btn btn--accent btn--pill">
                         Continuar <span class="material-symbols-outlined">arrow_forward</span>

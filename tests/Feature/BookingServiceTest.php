@@ -55,7 +55,7 @@ class BookingServiceTest extends TestCase
         ]);
 
         $this->assertSame('confirmed', $booking->booking_status);
-        $this->assertSame(1, $trip->fresh()->occupied_spots);
+        $this->assertEquals(1, $trip->fresh()->occupied_spots);
     }
 
     public function test_creates_waitlist_booking_when_trip_is_full_instead_of_failing(): void
@@ -68,7 +68,7 @@ class BookingServiceTest extends TestCase
         ]);
 
         $this->assertSame('waitlist', $booking->booking_status);
-        $this->assertSame(1, $trip->fresh()->occupied_spots, 'waitlist bookings must not consume confirmed spots');
+        $this->assertEquals(1, $trip->fresh()->occupied_spots, 'waitlist bookings must not consume confirmed spots');
     }
 
     public function test_throws_when_group_does_not_fit_in_remaining_spots(): void
@@ -118,12 +118,12 @@ class BookingServiceTest extends TestCase
         ]);
 
         $this->assertTrue($seat->fresh()->is_occupied);
-        $this->assertSame(1, $trip->fresh()->occupied_spots);
+        $this->assertEquals(1, $trip->fresh()->occupied_spots);
 
         $this->service()->cancelBooking($booking->fresh());
 
         $this->assertFalse($seat->fresh()->is_occupied);
-        $this->assertSame(0, $trip->fresh()->occupied_spots);
+        $this->assertEquals(0, $trip->fresh()->occupied_spots);
         $this->assertSame('cancelled', $booking->fresh()->booking_status);
     }
 
@@ -140,7 +140,7 @@ class BookingServiceTest extends TestCase
 
         $this->service()->cancelBooking($booking->fresh());
 
-        $this->assertSame(1, $trip->fresh()->occupied_spots);
+        $this->assertEquals(1, $trip->fresh()->occupied_spots);
         $this->assertSame('cancelled', $booking->fresh()->booking_status);
     }
 

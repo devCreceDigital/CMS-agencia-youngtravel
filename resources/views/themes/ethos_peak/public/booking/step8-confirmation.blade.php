@@ -1,6 +1,6 @@
-@extends('layouts.public')
+﻿@extends('layouts.public')
 
-@section('meta_title', 'Reserva confirmada - ' . ($agency->name ?? 'TOUR UP'))
+@section('meta_title', 'Reserva confirmada - ' . ($agency->name ?? 'Young Travel'))
 
 @section('content')
 @php $themeSlug = request('preview_theme') ?: session('preview_theme') ?: ($agency->active_theme ?? 'ethos_earth'); @endphp
@@ -13,17 +13,17 @@
                 <span class="material-symbols-outlined">check_circle</span>
             </div>
             @if(($confirmed['status'] ?? 'confirmed') === 'waitlist')
-                <h1 class="card__title" style="font-size:2.8rem;">Estás en lista de espera</h1>
-                <p class="card__text mb-lg">El viaje está completo, pero hemos registrado tu solicitud en la lista de espera. Te avisaremos por email si se liberan plazas.</p>
+                <h1 class="card__title" style="font-size:2.8rem;">EstÃ¡s en lista de espera</h1>
+                <p class="card__text mb-lg">El viaje estÃ¡ completo, pero hemos registrado tu solicitud en la lista de espera. Te avisaremos por email si se liberan plazas.</p>
             @else
-                <h1 class="card__title" style="font-size:2.8rem;">¡Reserva confirmada!</h1>
+                <h1 class="card__title" style="font-size:2.8rem;">Â¡Reserva confirmada!</h1>
                 <p class="card__text mb-lg">Tu reserva se ha registrado correctamente. Te hemos enviado un email con los detalles.</p>
             @endif
 
             <div class="booking-summary mb-lg" style="text-align:left;">
                 <div class="booking-summary__row">
-                    <span class="booking-summary__label">Número de referencia</span>
-                    <span class="booking-summary__value" style="font-family:monospace;">{{ $confirmed['reference'] ?? '—' }}</span>
+                    <span class="booking-summary__label">NÃºmero de referencia</span>
+                    <span class="booking-summary__value" style="font-family:monospace;">{{ $confirmed['reference'] ?? 'â€”' }}</span>
                 </div>
                 <div class="booking-summary__row">
                     <span class="booking-summary__label">Viaje</span>
@@ -34,8 +34,8 @@
             <div class="alert alert--info" style="text-align:left;margin-bottom:2rem;">
                 <span class="material-symbols-outlined">info</span>
                 <div>
-                    <p class="font-semibold mb-sm">Próximos pasos:</p>
-                    <p>Recibirás instrucciones por email para subir la documentación necesaria y realizar el primer pago.</p>
+                    <p class="font-semibold mb-sm">PrÃ³ximos pasos:</p>
+                    <p>RecibirÃ¡s instrucciones por email para subir la documentaciÃ³n necesaria y realizar el primer pago.</p>
                 </div>
             </div>
 

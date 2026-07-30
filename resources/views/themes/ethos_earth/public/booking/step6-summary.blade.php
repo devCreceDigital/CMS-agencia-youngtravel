@@ -1,4 +1,4 @@
-@extends('layouts.public')
+﻿@extends('layouts.public')
 
 @section('meta_title', 'Reservar ' . $trip->name . ' - Resumen')
 
@@ -22,7 +22,7 @@
                     <span class="booking-summary__value">{{ $trip->start_date?->format('d/m/Y') }} - {{ $trip->end_date?->format('d/m/Y') }}</span>
                 </div>
                 <div class="booking-summary__row">
-                    <span class="booking-summary__label">Nº de viajeros</span>
+                    <span class="booking-summary__label">NÂº de viajeros</span>
                     <span class="booking-summary__value">{{ $data['spots'] ?? 1 }}</span>
                 </div>
                 @if(isset($pricingGroup) && $pricingGroup)
@@ -32,7 +32,7 @@
                 </div>
                 <div class="booking-summary__row">
                     <span class="booking-summary__label">Total</span>
-                    <span class="booking-summary__value">{{ number_format($pricingGroup->installments->sum('amount') * ($data['spots'] ?? 1), 2, ',', '.') }}€</span>
+                    <span class="booking-summary__value">{{ number_format($pricingGroup->installments->sum('amount') * ($data['spots'] ?? 1), 2, ',', '.') }}â‚¬</span>
                 </div>
                 @endif
                 @if(isset($data['extras']) && !empty($data['extras']))
@@ -60,13 +60,13 @@
                 @csrf
                 <div class="form-check mb-lg">
                     <input type="checkbox" name="accept_terms" id="accept_terms" required>
-                    <label for="accept_terms">He leído y acepto la <a href="{{ url('/terminos') }}" class="text-accent">política de privacidad</a> y las <a href="{{ url('/terminos') }}" class="text-accent">condiciones del viaje</a>. <span class="required">*</span></label>
+                    <label for="accept_terms">He leÃ­do y acepto la <a href="{{ url('/terminos') }}" class="text-accent">polÃ­tica de privacidad</a> y las <a href="{{ url('/terminos') }}" class="text-accent">condiciones del viaje</a>. <span class="required">*</span></label>
                 </div>
                 @error('accept_terms') <p class="form-error mb-md">{{ $message }}</p> @enderror
 
                 <div class="flex items-center gap-md">
                     <a href="{{ route('public.booking.step5', $trip->slug) }}" class="btn btn--ghost btn--pill">
-                        <span class="material-symbols-outlined">arrow_back</span> Atrás
+                        <span class="material-symbols-outlined">arrow_back</span> AtrÃ¡s
                     </a>
                     <button type="submit" class="btn btn--primary btn--pill">
                         <span class="material-symbols-outlined">check_circle</span> Confirmar reserva
