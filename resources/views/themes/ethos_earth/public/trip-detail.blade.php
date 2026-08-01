@@ -65,7 +65,7 @@
             @if($bookingEnabled)
             <div class="hero__actions" style="justify-content:center;">
                 <a href="{{ route('public.booking.step1', $trip->slug) }}" class="btn btn--accent btn--lg btn--pill">
-                    <span class="material-symbols-outlined">how_to_reg</span> Inscribirse ahora
+                    Inscribirse ahora
                 </a>
             </div>
             @endif
