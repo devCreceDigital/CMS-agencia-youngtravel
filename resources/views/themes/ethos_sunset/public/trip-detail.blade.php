@@ -61,16 +61,16 @@
                 {{ $trip->name }}
                 @if($trip->start_date)<span class="text-accent"> {{ $trip->start_date->format('Y') }}</span>@endif
             </h1>
-            <p class="hero__subtitle">{{ $phrases['hero_subtitle'] ?: ($trip->category->name ?? 'Experiencia Ãºnica') }}</p>
+            <p class="hero__subtitle">{{ $phrases['hero_subtitle'] ?: ($trip->category->name ?? 'Experiencia única') }}</p>
             @if($bookingEnabled)
             <div class="hero__actions" style="justify-content:center;">
                 <a href="{{ route('public.booking.step1', $trip->slug) }}" class="btn btn--accent btn--lg btn--pill">
-                    <span class="material-symbols-outlined">how_to_register</span> Inscribirse ahora
+                    <span class="material-symbols-outlined">how_to_reg</span> Inscribirse ahora
                 </a>
             </div>
             @endif
             <div class="trust-bar__inner mt-lg" style="gap:2rem;">
-                <div class="trust-bar__item" style="color:rgba(255,255,255,0.85);"><span class="material-symbols-outlined text-accent">star</span><span>GestiÃ³n 100% Online</span></div>
+                <div class="trust-bar__item" style="color:rgba(255,255,255,0.85);"><span class="material-symbols-outlined text-accent">star</span><span>Gestión 100% Online</span></div>
                 <div class="trust-bar__item" style="color:rgba(255,255,255,0.85);"><span class="material-symbols-outlined text-accent">security</span><span>Seguridad Total</span></div>
                 <div class="trust-bar__item" style="color:rgba(255,255,255,0.85);"><span class="material-symbols-outlined text-accent">credit_card</span><span>Pago Fraccionado</span></div>
             </div>
@@ -81,8 +81,8 @@
 {{-- Trip Summary Bar --}}
 <section class="section-sm" style="padding:2rem 0;">
     <div class="container">
-        <div class="card card--flat flex flex-wrap justify-between items-center gap-md" style="padding:2rem;">
-            <div class="flex items-center gap-md">
+        <div class="card card--flat trip-summary" style="padding:2rem;">
+            <div class="trip-summary__item">
                 <span class="material-symbols-outlined text-accent" style="font-size:2.4rem;">location_on</span>
                 <div>
                     <p class="text-label text-muted">Destinos</p>
@@ -90,15 +90,15 @@
                 </div>
             </div>
             @if($trip->start_date && $trip->end_date)
-            <div class="flex items-center gap-md">
+            <div class="trip-summary__item">
                 <span class="material-symbols-outlined text-accent" style="font-size:2.4rem;">calendar_month</span>
                 <div>
                     <p class="text-label text-muted">Fechas</p>
-                    <p class="text-lg font-semibold text-primary">{{ $trip->start_date->format('d/m/Y') }} â€” {{ $trip->end_date->format('d/m/Y') }}</p>
+                    <p class="text-lg font-semibold text-primary">{{ $trip->start_date->format('d/m/Y') }} — {{ $trip->end_date->format('d/m/Y') }}</p>
                 </div>
             </div>
             @endif
-            <div class="flex items-center gap-md">
+            <div class="trip-summary__item">
                 <span class="material-symbols-outlined text-accent" style="font-size:2.4rem;">group</span>
                 <div>
                     <p class="text-label text-muted">Plazas</p>
@@ -129,69 +129,25 @@
             <section>
                 <div class="section-header" style="text-align:left;margin-bottom:2rem;">
                     <span class="section-header__tag">Confianza</span>
-                    <h2 class="section-header__title">Por quÃ© viajar con nosotros</h2>
+                    <h2 class="section-header__title">Por qué viajar con nosotros</h2>
                 </div>
                 <div class="grid grid--2">
                     <div class="card card--flat feature-card--horizontal" style="padding:2rem;">
                         <div class="feature-card__icon feature-card__icon--outline" style="width:4.8rem;height:4.8rem;font-size:2rem;"><span class="material-symbols-outlined">health_and_safety</span></div>
                         <div>
                             <h3 class="text-lg font-semibold text-primary mb-sm">Viaja tranquilo</h3>
-                            <p class="text-sm text-muted">Incluye seguro de asistencia mÃ©dica y responsabilidad civil.</p>
+                            <p class="text-sm text-muted">Incluye seguro de asistencia médica y responsabilidad civil.</p>
                         </div>
                     </div>
                     <div class="card card--flat feature-card--horizontal" style="padding:2rem;">
                         <div class="feature-card__icon feature-card__icon--outline" style="width:4.8rem;height:4.8rem;font-size:2rem;"><span class="material-symbols-outlined">account_balance_wallet</span></div>
                         <div>
-                            <h3 class="text-lg font-semibold text-primary mb-sm">Financia sin estrÃ©s</h3>
-                            <p class="text-sm text-muted">Divide el pago en plazos cÃ³modos segÃºn el plan de cada viaje.</p>
+                            <h3 class="text-lg font-semibold text-primary mb-sm">Financia sin estrés</h3>
+                            <p class="text-sm text-muted">Divide el pago en plazos cómodos según el plan de cada viaje.</p>
                         </div>
                     </div>
                 </div>
             </section>
-
-            {{-- Fechas a recordar (Pricing) --}}
-            @if($trip->pricingGroups->count() > 0)
-            <section id="pagos">
-                <div class="section-header" style="text-align:left;margin-bottom:2rem;">
-                    <span class="section-header__tag">Pagos</span>
-                    <h2 class="section-header__title">Fechas a recordar</h2>
-                </div>
-                @foreach($trip->pricingGroups as $group)
-                    @if($group->installments->count() > 0)
-                    <h3 class="text-lg font-semibold text-primary mb-md">{{ $group->name }}</h3>
-                    <div class="table-wrap mb-lg">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Concepto</th>
-                                    <th>Importe</th>
-                                    <th>Antes de</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($group->installments as $installment)
-                                <tr>
-                                    <td>
-                                        <div class="flex items-center gap-sm font-semibold"><span class="material-symbols-outlined text-accent" style="font-size:1.4rem;">payments</span>{{ $installment->name }}</div>
-                                    </td>
-                                    <td class="font-semibold">{{ number_format($installment->amount, 2, ',', '.') }}â‚¬</td>
-                                    <td>{{ \Carbon\Carbon::parse($installment->due_date)->format('d/m/Y') }}</td>
-                                </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                    @endif
-                @endforeach
-            </section>
-            @endif
-
-            {{-- Hero image --}}
-            @if($trip->image)
-            <div class="img-frame img-frame--hero" style="height:32rem;">
-                <img src="{{ asset('storage/' . $trip->image) }}" alt="{{ $trip->name }}">
-            </div>
-            @endif
 
             {{-- Itinerary --}}
             @if($trip->itineraryDays->count() > 0)
@@ -206,7 +162,7 @@
                         <button type="button" class="accordion__trigger">
                             <span class="flex items-center gap-sm">
                                 <span class="material-symbols-outlined text-accent">today</span>
-                                DÃ­a {{ $day->order }}: {{ $day->title }}
+                                Día {{ $day->order }}: {{ $day->title }}
                             </span>
                             <span class="material-symbols-outlined accordion__icon">expand_more</span>
                         </button>
@@ -235,6 +191,50 @@
                     @endforeach
                 </div>
             </section>
+            @endif
+
+            {{-- Fechas a recordar (Pricing) --}}
+            @if($trip->pricingGroups->count() > 0)
+            <section id="pagos">
+                <div class="section-header" style="text-align:left;margin-bottom:2rem;">
+                    <span class="section-header__tag">Pagos</span>
+                    <h2 class="section-header__title">Fechas a recordar</h2>
+                </div>
+                @foreach($trip->pricingGroups as $group)
+                    @if($group->installments->count() > 0)
+                    <h3 class="text-lg font-semibold text-primary mb-md">{{ $group->name }}</h3>
+                    <div class="table-wrap mb-lg">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Concepto</th>
+                                    <th>Importe</th>
+                                    <th>Antes de</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($group->installments as $installment)
+                                <tr>
+                                    <td>
+                                        <div class="flex items-center gap-sm font-semibold"><span class="material-symbols-outlined text-accent" style="font-size:1.4rem;">payments</span>{{ $installment->name }}</div>
+                                    </td>
+                                    <td class="font-semibold">{{ 'S/. ' . number_format($installment->amount, 2, ',', '') }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($installment->due_date)->format('d/m/Y') }}</td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                    @endif
+                @endforeach
+            </section>
+            @endif
+
+            {{-- Hero image --}}
+            @if($trip->image)
+            <div class="img-frame img-frame--hero" style="height:32rem;">
+                <img src="{{ asset('storage/' . $trip->image) }}" alt="{{ $trip->name }}">
+            </div>
             @endif
 
             {{-- Accommodations --}}
@@ -270,10 +270,10 @@
             {{-- Inscription CTA --}}
             @if($bookingEnabled)
             <div class="info-card info-card--accent text-center">
-                <h3 class="info-card__title">InscrÃ­bete ahora</h3>
+                <h3 class="info-card__title">Inscríbete ahora</h3>
                 <p class="info-card__text">{{ $availableSpots }} plazas disponibles</p>
                 <a href="{{ route('public.booking.step1', $trip->slug) }}" class="btn btn--white btn--block btn--pill">
-                    <span class="material-symbols-outlined">how_to_register</span> Inscribirse
+                    <span class="material-symbols-outlined">how_to_reg</span> Inscribirse
                 </a>
             </div>
             @endif
@@ -282,7 +282,7 @@
             @if($priceFrom > 0)
             <div class="info-card text-center">
                 <p class="text-label text-muted">Precio desde</p>
-                <p class="data-block__value">{{ number_format($priceFrom, 2, ',', '.') }}â‚¬</p>
+                <p class="data-block__value">{{ 'S/. ' . number_format($priceFrom, 2, ',', '') }}</p>
                 <p class="text-sm text-muted">Plan de pago en plazos disponible</p>
             </div>
             @endif
@@ -292,7 +292,7 @@
                 <h3 class="info-card__title" style="font-size:1.6rem;">Beneficios incluidos</h3>
                 <div class="flex flex-col gap-md">
                     <div class="flex items-center gap-sm"><span class="material-symbols-outlined text-accent">security</span><span class="text-sm">Seguridad 24h</span></div>
-                    <div class="flex items-center gap-sm"><span class="material-symbols-outlined text-accent">explore</span><span class="text-sm">GuÃ­a local experto</span></div>
+                    <div class="flex items-center gap-sm"><span class="material-symbols-outlined text-accent">explore</span><span class="text-sm">Guía local experto</span></div>
                     <div class="flex items-center gap-sm"><span class="material-symbols-outlined text-accent">restaurant</span><span class="text-sm">Todo incluido</span></div>
                 </div>
             </div>
@@ -323,8 +323,8 @@
     <div class="container">
         <div class="card card--flat flex flex-wrap items-center justify-between gap-md" style="padding:2.5rem;">
             <div>
-                <h3 class="text-2xl font-bold text-primary">Â¿Tienes dudas?</h3>
-                <p class="text-muted mt-sm">Estamos aquÃ­ para ayudarte en cada paso.</p>
+                <h3 class="text-2xl font-bold text-primary">¿Tienes dudas?</h3>
+                <p class="text-muted mt-sm">Estamos aquí para ayudarte en cada paso.</p>
             </div>
             @if($agency->phone ?? null)
             @php $waPhone = preg_replace('/[^0-9]/', '', $agency->phone); @endphp
@@ -343,7 +343,7 @@
         <div class="empty-state">
             <div class="empty-state__icon"><span class="material-symbols-outlined">explore_off</span></div>
             <h2 class="empty-state__title">Viaje no encontrado</h2>
-            <p class="empty-state__text">El viaje que buscas no estÃ¡ disponible o no existe.</p>
+            <p class="empty-state__text">El viaje que buscas no está disponible o no existe.</p>
             <a href="{{ route('public.trips') }}" class="btn btn--primary btn--pill">Ver viajes disponibles</a>
         </div>
     </div>

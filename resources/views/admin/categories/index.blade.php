@@ -34,7 +34,7 @@
                                 <td class="px-6 py-4 text-gray-500 font-mono text-xs">{{ $category->slug }}</td>
                                 <td class="px-6 py-4 text-gray-600 text-lg">
                                     @if ($category->icon)
-                                        <i class="fas fa-{{ $category->icon }}"></i>
+                                        <x-icon :name="$category->icon" fallback="tag" />
                                     @else
                                         <span class="text-gray-300">--</span>
                                     @endif
@@ -111,8 +111,8 @@
 
                     <div>
                         <label for="create_icon" class="block text-sm font-medium text-gray-700 mb-1">Icono (Font Awesome)</label>
-                        <input type="text" name="icon" id="create_icon" class="w-full border-gray-300 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500" placeholder="Ej: mountain, beach, city">
-                        <p class="mt-1 text-xs text-gray-400">Nombre del icono Font Awesome sin prefijo "fa-"</p>
+                        <input type="text" name="icon" id="create_icon" class="w-full border-gray-300 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500" placeholder="Ej: fa-mountain, mountain">
+                        <p class="mt-1 text-xs text-gray-400">Icono Font Awesome (ej: fa-mountain) o Material Symbols (ej: explore)</p>
                     </div>
 
                     <div>
@@ -159,7 +159,8 @@
 
                     <div>
                         <label for="edit_icon" class="block text-sm font-medium text-gray-700 mb-1">Icono (Font Awesome)</label>
-                        <input type="text" name="icon" id="edit_icon" class="w-full border-gray-300 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500" placeholder="Ej: mountain, beach, city">
+                        <input type="text" name="icon" id="edit_icon" class="w-full border-gray-300 rounded-lg text-sm focus:border-blue-500 focus:ring-blue-500" placeholder="Ej: fa-mountain, mountain">
+                        <p class="mt-1 text-xs text-gray-400">Icono Font Awesome (ej: fa-mountain) o Material Symbols (ej: explore)</p>
                     </div>
 
                     <div>

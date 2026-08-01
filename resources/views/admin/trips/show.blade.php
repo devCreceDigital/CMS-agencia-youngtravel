@@ -79,7 +79,7 @@
                         <dd class="text-lg font-bold text-gray-900 mt-1">
                             @php $firstGroup = $trip->pricingGroups->first(); @endphp
                             @if($firstGroup && $firstGroup->installments->isNotEmpty())
-                                ${{ number_format($firstGroup->installments->first()->amount, 2) }}
+                                S/. {{ number_format($firstGroup->installments->first()->amount, 2, ',', '') }}
                                 <span class="text-xs font-normal text-gray-500">({{ $firstGroup->name }})</span>
                             @else
                                 <span class="text-sm font-normal text-gray-400">Sin precio configurado</span>

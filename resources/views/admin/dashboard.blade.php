@@ -10,7 +10,7 @@
         @include('admin.partials._stat-card', ['icon' => 'map', 'label' => 'Viajes Activos', 'value' => $activeTrips ?? 0, 'iconBg' => 'bg-green-100', 'iconColor' => 'text-green-600'])
         @include('admin.partials._stat-card', ['icon' => 'flight_takeoff', 'label' => 'Próximas Salidas', 'value' => $upcomingTrips ?? 0, 'iconBg' => 'bg-blue-100', 'iconColor' => 'text-blue-600'])
         @include('admin.partials._stat-card', ['icon' => 'groups', 'label' => 'Total Viajeros', 'value' => $totalTravelers ?? 0, 'iconBg' => 'bg-purple-100', 'iconColor' => 'text-purple-600'])
-        @include('admin.partials._stat-card', ['icon' => 'payments', 'label' => 'Recaudación Total', 'value' => '$' . number_format($totalRevenue ?? 0, 2), 'subtext' => 'Pendiente: $' . number_format($pendingPayments ?? 0, 2), 'subtextColor' => 'text-amber-600', 'iconBg' => 'bg-amber-100', 'iconColor' => 'text-amber-600'])
+        @include('admin.partials._stat-card', ['icon' => 'payments', 'label' => 'Recaudación Total', 'value' => 'S/. ' . number_format($totalRevenue ?? 0, 2, ',', ''), 'subtext' => 'Pendiente: S/. ' . number_format($pendingPayments ?? 0, 2, ',', ''), 'subtextColor' => 'text-amber-600', 'iconBg' => 'bg-amber-100', 'iconColor' => 'text-amber-600'])
     </div>
 
     {{-- Trips Section --}}
@@ -115,7 +115,7 @@
                                     @php $firstGroup = $trip->pricingGroups->first(); @endphp
                                     <span class="text-xl font-bold text-on-background">
                                         @if($firstGroup && $firstGroup->installments->isNotEmpty())
-                                            ${{ number_format($firstGroup->installments->first()->amount, 2) }}
+                                            S/. {{ number_format($firstGroup->installments->first()->amount, 2, ',', '') }}
                                         @else
                                             <span class="text-base font-normal text-outline">--</span>
                                         @endif

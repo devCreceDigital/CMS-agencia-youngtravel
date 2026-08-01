@@ -9,8 +9,8 @@
         @include('themes.' . $themeSlug . '.public.booking._progress', ['currentStep' => 2])
 
         <div class="card card--featured mt-lg">
-            <h1 class="card__title" style="font-size:2.4rem;">NÃºmero de plazas</h1>
-            <p class="card__text mb-lg">Selecciona cuÃ¡ntos viajeros quieres inscribir.</p>
+            <h1 class="card__title" style="font-size:2.4rem;">Número de plazas</h1>
+            <p class="card__text mb-lg">Selecciona cuántos viajeros quieres inscribir.</p>
 
             <div class="info-card" style="background:var(--theme-surface-low);margin-bottom:2rem;">
                 <div class="flex items-center justify-between">
@@ -25,15 +25,15 @@
             <form action="{{ route('public.booking.postStep2', $trip->slug) }}" method="POST">
                 @csrf
                 <div class="form-group">
-                    <label class="form-label" for="spots">NÃºmero de viajeros <span class="required">*</span></label>
+                    <label class="form-label" for="spots">Número de viajeros <span class="required">*</span></label>
                     <input type="number" id="spots" name="spots" class="form-input" min="1" max="{{ max(1, $availableSpots) }}" value="1" required>
-                    <p class="form-hint">MÃ¡ximo {{ $availableSpots }} plazas disponibles para este viaje.</p>
+                    <p class="form-hint">Máximo {{ $availableSpots }} plazas disponibles para este viaje.</p>
                     @error('spots') <p class="form-error">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="flex items-center gap-md">
                     <a href="{{ route('public.booking.step1', $trip->slug) }}" class="btn btn--ghost btn--pill">
-                        <span class="material-symbols-outlined">arrow_back</span> AtrÃ¡s
+                        <span class="material-symbols-outlined">arrow_back</span> Atrás
                     </a>
                     <button type="submit" class="btn btn--accent btn--pill">
                         Continuar <span class="material-symbols-outlined">arrow_forward</span>

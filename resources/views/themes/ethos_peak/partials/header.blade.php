@@ -15,7 +15,7 @@
 @endphp
 <header class="navbar" id="navbar">
     <div class="navbar__inner">
-        <a href="{{ url('/') }}" class="navbar__brand" aria-label="{{ $agency->name ?? 'Mi Agencia' }} â€” Inicio">
+        <a href="{{ url('/') }}" class="navbar__brand" aria-label="{{ $agency->name ?? 'Mi Agencia' }} — Inicio">
             @if(isset($agency) && $agency->logo)
                 <img src="{{ asset('storage/' . $agency->logo) }}" alt="{{ $agency->name ?? 'Mi Agencia' }}">
             @else
@@ -23,7 +23,7 @@
             @endif
         </a>
 
-        <nav class="navbar__links" id="mobile-menu" aria-label="NavegaciÃ³n principal">
+        <nav class="navbar__links" id="mobile-menu" aria-label="Navegación principal">
             @foreach($navItems as $item)
                 <a href="{{ $item['url'] }}" class="{{ $isActive($item['match']) ? 'is-active' : '' }}">
                     <span class="material-symbols-outlined navbar__link-icon">{{ $item['icon'] }}</span>
@@ -37,7 +37,7 @@
         </nav>
 
         <div class="navbar__actions">
-            <button id="mobile-menu-btn" class="navbar__toggle" aria-label="Abrir menÃº" aria-expanded="false" aria-controls="mobile-menu">
+            <button id="mobile-menu-btn" class="navbar__toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
                 <span class="material-symbols-outlined">menu</span>
             </button>
         </div>

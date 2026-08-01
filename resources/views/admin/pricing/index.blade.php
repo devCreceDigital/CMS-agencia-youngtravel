@@ -80,7 +80,7 @@
                             <tr class="hover:bg-gray-50">
                                 <td class="py-2 px-3">{{ $installment->name }}</td>
                                 <td class="py-2 px-3">{{ $installment->due_date->format('d/m/Y') }}</td>
-                                <td class="py-2 px-3 text-right font-medium">{{ number_format($installment->amount, 2) }} €</td>
+                                <td class="py-2 px-3 text-right font-medium">{{ 'S/. ' . number_format($installment->amount, 2, ',', '') }}</td>
                                 <td class="py-2 px-3 text-right">
                                     <form action="{{ route('admin.trips.pricing.installments.destroy', $installment) }}" method="POST" class="inline">
                                         @csrf @method('DELETE')
@@ -109,7 +109,7 @@
                             class="w-full rounded-lg border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring focus:ring-blue-200">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-gray-600 mb-1">Importe (€)</label>
+                        <label class="block text-xs font-medium text-gray-600 mb-1">Importe (S/.)</label>
                         <input type="number" step="0.01" min="0" name="amount" required placeholder="0.00"
                             class="w-full rounded-lg border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring focus:ring-blue-200">
                     </div>

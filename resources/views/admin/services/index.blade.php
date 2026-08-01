@@ -17,7 +17,7 @@
     <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
         <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 text-xl">
-                <i class="fas {{ $service->icon ?: 'fa-concierge-bell' }}"></i>
+                <x-icon :name="$service->icon" fallback="fa-concierge-bell" />
             </div>
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $service->is_active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600' }}">
                 {{ $service->is_active ? 'Activo' : 'Inactivo' }}

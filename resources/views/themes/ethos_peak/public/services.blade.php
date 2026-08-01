@@ -20,7 +20,7 @@
                 @foreach($services as $service)
                 <div class="service-card">
                     <div class="service-card__icon">
-                        <span class="material-symbols-outlined">{{ $service->icon ?: 'star' }}</span>
+                        <x-icon :name="$service->icon" fallback="star" />
                     </div>
                     <div>
                         <h3 class="service-card__title">{{ $service->name }}</h3>
@@ -36,9 +36,9 @@
         <div class="container">
             <div class="empty-state">
                 <div class="empty-state__icon"><span class="material-symbols-outlined">concierge</span></div>
-                <h2 class="empty-state__title">PrÃ³ximamente</h2>
-                <p class="empty-state__text">Estamos preparando la informaciÃ³n de nuestros servicios. Vuelve pronto para conocer todo lo que podemos ofrecerte.</p>
-                <a href="{{ url('/contacto') }}" class="btn btn--primary btn--pill">ContÃ¡ctanos</a>
+                <h2 class="empty-state__title">Próximamente</h2>
+                <p class="empty-state__text">Estamos preparando la información de nuestros servicios. Vuelve pronto para conocer todo lo que podemos ofrecerte.</p>
+                <a href="{{ url('/contacto') }}" class="btn btn--primary btn--pill">Contáctanos</a>
             </div>
         </div>
     </section>
@@ -47,10 +47,10 @@
     {{-- CTA --}}
     <section class="section bg-primary">
         <div class="container text-center">
-            <h2 class="section-header__title text-white">Â¿Listo para Empezar?</h2>
-            <p class="text-lg text-white mb-lg" style="opacity:0.85;max-width:48rem;margin:0 auto 3rem;">CuÃ©ntanos quÃ© necesitas y diseÃ±aremos la experiencia ideal para ti.</p>
+            <h2 class="section-header__title text-white">¿Listo para Empezar?</h2>
+            <p class="text-lg text-white mb-lg" style="opacity:0.85;max-width:48rem;margin:0 auto 3rem;">Cuéntanos qué necesitas y diseñaremos la experiencia ideal para ti.</p>
             <a href="{{ url('/contacto') }}" class="btn btn--accent btn--lg btn--pill">
-                <span class="material-symbols-outlined">mail</span> Solicitar InformaciÃ³n
+                <span class="material-symbols-outlined">mail</span> Solicitar Información
             </a>
         </div>
     </section>

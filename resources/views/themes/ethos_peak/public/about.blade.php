@@ -9,7 +9,7 @@
         <div class="container">
             <p class="page-header__breadcrumb"><a href="{{ url('/') }}">Inicio</a> <span class="breadcrumb__sep">/</span> Sobre Nosotros</p>
             <h1 class="page-header__title">Sobre Nosotros</h1>
-            <p class="page-header__subtitle">Conoce la historia y el equipo detrÃ¡s de cada experiencia de viaje.</p>
+            <p class="page-header__subtitle">Conoce la historia y el equipo detrás de cada experiencia de viaje.</p>
         </div>
     </section>
 
@@ -59,7 +59,7 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-header__tag">Equipo</span>
-                <h2 class="section-header__title">Las Personas DetrÃ¡s del Viaje</h2>
+                <h2 class="section-header__title">Las Personas Detrás del Viaje</h2>
                 <p class="section-header__subtitle">Un equipo apasionado por crear experiencias inolvidables.</p>
             </div>
             <div class="grid grid--4">
@@ -84,10 +84,10 @@
     {{-- CTA --}}
     <section class="section bg-primary">
         <div class="container text-center">
-            <h2 class="section-header__title text-white">Hablemos de tu PrÃ³ximo Viaje</h2>
-            <p class="text-lg text-white mb-lg" style="opacity:0.85;max-width:48rem;margin:0 auto 3rem;">Estamos aquÃ­ para ayudarte a diseÃ±ar la experiencia perfecta para tu grupo.</p>
+            <h2 class="section-header__title text-white">Hablemos de tu Próximo Viaje</h2>
+            <p class="text-lg text-white mb-lg" style="opacity:0.85;max-width:48rem;margin:0 auto 3rem;">Estamos aquí para ayudarte a diseñar la experiencia perfecta para tu grupo.</p>
             <a href="{{ url('/contacto') }}" class="btn btn--accent btn--lg btn--pill">
-                <span class="material-symbols-outlined">mail</span> ContÃ¡ctanos
+                <span class="material-symbols-outlined">mail</span> Contáctanos
             </a>
         </div>
     </section>

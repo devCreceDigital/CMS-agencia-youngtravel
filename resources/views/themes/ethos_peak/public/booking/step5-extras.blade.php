@@ -18,15 +18,15 @@
                     <label class="form-check card card--flat" style="padding:1.5rem;align-items:flex-start;">
                         <input type="checkbox" name="extras[room_preference]" value="individual">
                         <div>
-                            <span class="text-base font-semibold text-primary">HabitaciÃ³n individual</span>
-                            <p class="text-sm text-muted">Preferencia de habitaciÃ³n individual (sujeto a disponibilidad).</p>
+                            <span class="text-base font-semibold text-primary">Habitación individual</span>
+                            <p class="text-sm text-muted">Preferencia de habitación individual (sujeto a disponibilidad).</p>
                         </div>
                     </label>
                     <label class="form-check card card--flat" style="padding:1.5rem;align-items:flex-start;">
                         <input type="checkbox" name="extras[special_menu]" value="vegetarian">
                         <div>
-                            <span class="text-base font-semibold text-primary">MenÃº especial</span>
-                            <p class="text-sm text-muted">Vegetariano, celÃ­aco o alergias alimentarias.</p>
+                            <span class="text-base font-semibold text-primary">Menú especial</span>
+                            <p class="text-sm text-muted">Vegetariano, celíaco o alergias alimentarias.</p>
                         </div>
                     </label>
                     <label class="form-check card card--flat" style="padding:1.5rem;align-items:flex-start;">
@@ -40,7 +40,7 @@
 
                 <div class="flex items-center gap-md">
                     <a href="{{ route('public.booking.step4', $trip->slug) }}" class="btn btn--ghost btn--pill">
-                        <span class="material-symbols-outlined">arrow_back</span> AtrÃ¡s
+                        <span class="material-symbols-outlined">arrow_back</span> Atrás
                     </a>
                     <button type="submit" class="btn btn--accent btn--pill">
                         Continuar <span class="material-symbols-outlined">arrow_forward</span>

@@ -88,7 +88,7 @@
                                 </div>
                                 <div class="grid grid-cols-3 gap-4 text-xs text-gray-500">
                                     <span><i class="far fa-calendar-alt mr-1"></i> {{ \Carbon\Carbon::parse($booking->trip->start_date ?? '')->format('d/m/Y') }}</span>
-                                    <span><i class="fas fa-dollar-sign mr-1"></i> ${{ number_format($booking->amount_paid ?? 0, 2) }}</span>
+                                    <span><i class="fas fa-dollar-sign mr-1"></i> S/. {{ number_format($booking->amount_paid ?? 0, 2, ',', '') }}</span>
                                     <span><i class="fas fa-file-alt mr-1"></i> {{ $booking->document_status === 'complete' ? 'Completo' : 'Pendiente' }}</span>
                                 </div>
                                 @if($booking->payments->isNotEmpty())
@@ -97,7 +97,7 @@
                                         <div class="flex flex-wrap gap-2 mt-1">
                                             @foreach($booking->payments as $payment)
                                                 <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $payment->status === 'confirmed' ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700' }}">
-                                                    ${{ number_format($payment->amount ?? 0, 2) }}
+                                                    S/. {{ number_format($payment->amount ?? 0, 2, ',', '') }}
                                                     @if($payment->payment_date)
                                                         - {{ \Carbon\Carbon::parse($payment->payment_date)->format('d/m/Y') }}
                                                     @endif

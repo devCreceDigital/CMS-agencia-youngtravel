@@ -1,9 +1,9 @@
 ﻿@extends('layouts.public')
 
 @section('meta_title', 'Agencia de Viajes - ' . ($agency->name ?? 'Young Travel'))
-@section('meta_description', 'DiseÃ±amos viajes responsables a medida para escuelas, aventureros, grupos culturales y empresas.')
+@section('meta_description', 'Diseñamos viajes responsables a medida para escuelas, aventureros, grupos culturales y empresas.')
 @section('og_title', ($agency->name ?? 'Young Travel') . ' - Viajes Responsables a Medida')
-@section('og_description', 'DiseÃ±amos experiencias de viaje Ãºnicas con compromiso social y ambiental.')
+@section('og_description', 'Diseñamos experiencias de viaje únicas con compromiso social y ambiental.')
 
 @section('content')
     {{-- Hero --}}
@@ -11,8 +11,8 @@
         <div class="container">
             <div class="hero__content fade-in">
                 <span class="hero__tag">Viajes Responsables</span>
-                <h1 class="hero__title">DiseÃ±amos viajes <span class="text-accent">responsables</span> a medida</h1>
-                <p class="hero__subtitle">{{ $agency->welcome_phrase ?? 'Somos una agencia de viajes con propÃ³sito. Creamos experiencias transformadoras para escuelas, aventureros, grupos culturales y empresas.' }}</p>
+                <h1 class="hero__title">Diseñamos viajes <span class="text-accent">responsables</span> a medida</h1>
+                <p class="hero__subtitle">{{ $agency->welcome_phrase ?? 'Somos una agencia de viajes con propósito. Creamos experiencias transformadoras para escuelas, aventureros, grupos culturales y empresas.' }}</p>
                 <div class="hero__actions">
                     <a href="{{ url('/contacto') }}" class="btn btn--primary btn--lg btn--pill">
                         <span class="material-symbols-outlined">send</span> Solicitar Propuesta
@@ -29,11 +29,11 @@
     <section class="trust-bar">
         <div class="container">
             <div class="trust-bar__inner">
-                <div class="trust-bar__item"><span class="material-symbols-outlined">verified</span><span>CertificaciÃ³n Sostenible</span></div>
+                <div class="trust-bar__item"><span class="material-symbols-outlined">verified</span><span>Certificación Sostenible</span></div>
                 <div class="trust-bar__item"><span class="material-symbols-outlined">security</span><span>Seguro de Viaje Incluido</span></div>
                 <div class="trust-bar__item"><span class="material-symbols-outlined">volunteer_activism</span><span>Compromiso Social</span></div>
                 <div class="trust-bar__item"><span class="material-symbols-outlined">eco</span><span>Carbono Neutro</span></div>
-                <div class="trust-bar__item"><span class="material-symbols-outlined">star</span><span>+10 AÃ±os de Experiencia</span></div>
+                <div class="trust-bar__item"><span class="material-symbols-outlined">star</span><span>+10 Años de Experiencia</span></div>
             </div>
         </div>
     </section>
@@ -44,8 +44,8 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-header__tag">Nuestros Viajes</span>
-                <h2 class="section-header__title">PrÃ³ximas Expediciones</h2>
-                <p class="section-header__subtitle">Experiencias diseÃ±adas para cada tipo de viajero, con el respaldo de aÃ±os de expertise.</p>
+                <h2 class="section-header__title">Próximas Expediciones</h2>
+                <p class="section-header__subtitle">Experiencias diseñadas para cada tipo de viajero, con el respaldo de años de expertise.</p>
             </div>
             <div class="grid grid--3">
                 @foreach($trips->take(6) as $trip)
@@ -86,16 +86,16 @@
     <section class="section bg-surface-low">
         <div class="container">
             <div class="section-header">
-                <span class="section-header__tag">CategorÃ­as</span>
+                <span class="section-header__tag">Categorías</span>
                 <h2 class="section-header__title">Nuestros Programas</h2>
-                <p class="section-header__subtitle">Experiencias diseÃ±adas para cada tipo de viajero.</p>
+                <p class="section-header__subtitle">Experiencias diseñadas para cada tipo de viajero.</p>
             </div>
             <div class="grid grid--4">
                 @foreach($categories as $category)
                 <a href="{{ route('public.trips', ['categoria' => $category->slug]) }}" class="category-card card--hover">
                     <div class="category-card__icon-wrap">
                         <div class="category-card__icon">
-                            <span class="material-symbols-outlined">{{ $category->icon ?: 'explore' }}</span>
+                            <x-icon :name="$category->icon" fallback="explore" />
                         </div>
                     </div>
                     <div class="category-card__body">
@@ -115,29 +115,29 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-header__tag">Proceso</span>
-                <h2 class="section-header__title">Â¿CÃ³mo Trabajamos?</h2>
+                <h2 class="section-header__title">¿Cómo Trabajamos?</h2>
                 <p class="section-header__subtitle">Un proceso simple y transparente para que tu experiencia sea inolvidable.</p>
             </div>
             <div class="grid grid--4">
                 <div class="process-step">
                     <div class="process-step__icon"><span class="material-symbols-outlined">lightbulb</span></div>
                     <h3 class="process-step__title">Idea</h3>
-                    <p class="process-step__text">CuÃ©ntanos tus sueÃ±os y necesidades. DiseÃ±amos juntos el viaje perfecto para tu grupo.</p>
+                    <p class="process-step__text">Cuéntanos tus sueños y necesidades. Diseñamos juntos el viaje perfecto para tu grupo.</p>
                 </div>
                 <div class="process-step">
                     <div class="process-step__icon"><span class="material-symbols-outlined">design_services</span></div>
-                    <h3 class="process-step__title">DiseÃ±o</h3>
-                    <p class="process-step__text">Planificamos cada detalle: itinerario, alojamiento, actividades y logÃ­stica.</p>
+                    <h3 class="process-step__title">Diseño</h3>
+                    <p class="process-step__text">Planificamos cada detalle: itinerario, alojamiento, actividades y logística.</p>
                 </div>
                 <div class="process-step">
                     <div class="process-step__icon"><span class="material-symbols-outlined">assignment_turned_in</span></div>
                     <h3 class="process-step__title">Reserva</h3>
-                    <p class="process-step__text">Confirmamos fechas, gestionamos pagos y te entregamos toda la documentaciÃ³n.</p>
+                    <p class="process-step__text">Confirmamos fechas, gestionamos pagos y te entregamos toda la documentación.</p>
                 </div>
                 <div class="process-step">
                     <div class="process-step__icon"><span class="material-symbols-outlined">headset_mic</span></div>
                     <h3 class="process-step__title">Soporte 24/7</h3>
-                    <p class="process-step__text">Te acompaÃ±amos antes, durante y despuÃ©s del viaje. Siempre hay alguien disponible.</p>
+                    <p class="process-step__text">Te acompañamos antes, durante y después del viaje. Siempre hay alguien disponible.</p>
                 </div>
             </div>
         </div>
@@ -146,8 +146,8 @@
     {{-- CTA Section --}}
     <section class="section bg-primary">
         <div class="container text-center">
-            <h2 class="section-header__title text-white">Â¿Listo para tu PrÃ³xima Aventura?</h2>
-            <p class="text-lg text-white mb-lg" style="opacity:0.85;max-width:48rem;margin:0 auto 3rem;">DÃ©janos ayudarte a crear un viaje que marque la diferencia. Solicita una propuesta sin compromiso.</p>
+            <h2 class="section-header__title text-white">¿Listo para tu Próxima Aventura?</h2>
+            <p class="text-lg text-white mb-lg" style="opacity:0.85;max-width:48rem;margin:0 auto 3rem;">Déjanos ayudarte a crear un viaje que marque la diferencia. Solicita una propuesta sin compromiso.</p>
             <div class="hero__actions" style="justify-content:center;">
                 <a href="{{ url('/contacto') }}" class="btn btn--accent btn--lg btn--pill">
                     <span class="material-symbols-outlined">send</span> Solicitar Propuesta

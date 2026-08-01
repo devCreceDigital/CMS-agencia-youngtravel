@@ -1,7 +1,7 @@
 ﻿@extends('layouts.public')
 
 @section('meta_title', 'Blog - ' . ($agency->name ?? 'Young Travel'))
-@section('meta_description', 'ArtÃ­culos, guÃ­as y novedades del mundo de los viajes.')
+@section('meta_description', 'Artículos, guías y novedades del mundo de los viajes.')
 @section('og_title', 'Blog | ' . ($agency->name ?? 'Young Travel'))
 
 @section('content')
@@ -9,7 +9,7 @@
         <div class="container">
             <p class="page-header__breadcrumb"><a href="{{ url('/') }}">Inicio</a> <span class="breadcrumb__sep">/</span> Blog</p>
             <h1 class="page-header__title">@isset($category) {{ $category->name }} @else Blog @endisset</h1>
-            <p class="page-header__subtitle">InspiraciÃ³n, guÃ­as y novedades del mundo de los viajes.</p>
+            <p class="page-header__subtitle">Inspiración, guías y novedades del mundo de los viajes.</p>
         </div>
     </section>
 
@@ -47,7 +47,7 @@
                         </div>
                         <h3 class="blog-card__title">{{ $post->title }}</h3>
                         <p class="blog-card__excerpt">{{ Illuminate\Support\Str::limit(strip_tags($post->content), 120) }}</p>
-                        <span class="category-card__link">Leer mÃ¡s <span class="material-symbols-outlined" style="font-size:1.8rem;">arrow_forward</span></span>
+                        <span class="category-card__link">Leer más <span class="material-symbols-outlined" style="font-size:1.8rem;">arrow_forward</span></span>
                     </div>
                 </a>
                 @endforeach
@@ -62,8 +62,8 @@
         <div class="container">
             <div class="empty-state">
                 <div class="empty-state__icon"><span class="material-symbols-outlined">newspaper</span></div>
-                <h2 class="empty-state__title">No hay artÃ­culos todavÃ­a</h2>
-                <p class="empty-state__text">AÃºn no hemos publicado artÃ­culos en esta categorÃ­a. Vuelve pronto para leer nuestras novedades.</p>
+                <h2 class="empty-state__title">No hay artículos todavía</h2>
+                <p class="empty-state__text">Aún no hemos publicado artículos en esta categoría. Vuelve pronto para leer nuestras novedades.</p>
             </div>
         </div>
     </section>

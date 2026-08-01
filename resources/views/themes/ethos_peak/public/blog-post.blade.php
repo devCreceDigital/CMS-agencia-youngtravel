@@ -44,7 +44,7 @@
             <div class="container">
                 <div class="section-header">
                     <span class="section-header__tag">Sigue leyendo</span>
-                    <h2 class="section-header__title">ArtÃ­culos Recientes</h2>
+                    <h2 class="section-header__title">Artículos Recientes</h2>
                 </div>
                 <div class="grid grid--3">
                     @foreach($recent as $r)

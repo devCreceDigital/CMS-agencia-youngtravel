@@ -9,7 +9,7 @@
         <div class="container">
             <p class="page-header__breadcrumb"><a href="{{ url('/') }}">Inicio</a> <span class="breadcrumb__sep">/</span> Viajes</p>
             <h1 class="page-header__title">Nuestros Viajes</h1>
-            <p class="page-header__subtitle">Explora las expediciones disponibles y encuentra la prÃ³xima aventura.</p>
+            <p class="page-header__subtitle">Explora las expediciones disponibles y encuentra la próxima aventura.</p>
         </div>
     </section>
 
@@ -64,7 +64,7 @@
             <div class="empty-state">
                 <div class="empty-state__icon"><span class="material-symbols-outlined">flight_takeoff</span></div>
                 <h2 class="empty-state__title">No hay viajes disponibles</h2>
-                <p class="empty-state__text">No encontramos viajes que coincidan con tu bÃºsqueda. Prueba con otra categorÃ­a o vuelve mÃ¡s tarde para ver nuevas expediciones.</p>
+                <p class="empty-state__text">No encontramos viajes que coincidan con tu búsqueda. Prueba con otra categoría o vuelve más tarde para ver nuevas expediciones.</p>
                 <a href="{{ route('public.trips') }}" class="btn btn--primary btn--pill">Ver todos los viajes</a>
             </div>
         </div>

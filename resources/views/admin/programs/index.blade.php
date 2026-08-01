@@ -11,7 +11,7 @@
             @foreach($categoryStats as $cat)
                 <div class="bg-surface-container-lowest rounded-xl card-shadow border border-outline-variant p-4 text-center hover:border-primary transition-colors group">
                     <div class="text-2xl text-primary mb-1">
-                        @if($cat->icon)<span class="material-symbols-outlined text-3xl">{{ $cat->icon }}</span>@else<span class="material-symbols-outlined text-3xl">tag</span>@endif
+                        <x-icon :name="$cat->icon" fallback="tag" class="text-3xl" />
                     </div>
                     <div class="text-xl font-bold text-on-background">{{ $cat->programs_count }}</div>
                     <div class="text-xs text-secondary truncate">{{ $cat->name }}</div>
